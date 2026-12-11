@@ -206,63 +206,24 @@ implementation.
 
 # ASIC / VLSI Projects
 
-## 3. ASIC RTL-to-GDS Flow Exploration
+## 3. PicoRV32 + 4× SRAM 4x8 SoC: RTL-to-GDSII on SKY130
 
-**Status:** In Progress
+**Status:** Completed (Semester 3 capstone, FPT Jetking, two-person team)
+**Tools:** Icarus Verilog, Yosys, OpenROAD, Magic, Netgen, ngspice, SKY130A PDK
+**Repository:** [semester-3-picorv32-sram-sky130](https://github.com/namngo0291/semester-3-picorv32-sram-sky130)
 
-**Tools:** Yosys, OpenLane, Sky130, Magic, KLayout, ngspice
+**Overview**
+A small RISC-V SoC: the PicoRV32 CPU connected through an address decoder and a custom SRAM bridge to four sram_4x8 hard macros. Taken from RTL to a DRC-clean, LVS-clean GDSII with a scripted 22-step open-source flow.
 
-### Objective
+**Demonstrates**
+- SoC integration: native valid/ready bus, memory map, SRAM bridge FSM with 4 byte lanes (write 7 cycles, read 13 cycles)
+- Full physical design: floorplan, macro placement, PDN, CTS, routing, RC extraction and STA
+- Timing closure at 12 ns (83.3 MHz): setup +1.90 ns, hold +0.45 ns, 21.0 mW
+- Signoff-style checks: Magic DRC 0, single-file LVS flow (Netgen 101/101 partitions + full-flat 123,896 devices)
 
-Explore the ASIC implementation flow from synthesizable RTL to physical
-layout and GDS generation using an open-source EDA toolchain.
-
-### Flow
-
-```text
-RTL
- ↓
-RTL Simulation
- ↓
-Synthesis
- ↓
-Floorplanning
- ↓
-Placement
- ↓
-Clock Tree Synthesis
- ↓
-Routing
- ↓
-Static Timing Analysis
- ↓
-DRC
- ↓
-LVS
- ↓
-GDS
-```
-
-### Topics
-
-- RTL synthesis
-- Standard-cell mapping
-- Floorplanning
-- Placement
-- Clock Tree Synthesis
-- Routing
-- Static Timing Analysis
-- Physical verification
-- DRC
-- LVS
-- GDS generation
-
-Only completed stages will be marked as completed in the project
-documentation.
-
-📁 [View Project](./13_asic_flow)
-
----
+**Verification**
+- RTL testbench: 10/10 testcases PASS, including a CPU program that reports PASS through TOHOST
+- Post-layout ngspice simulation of the 4 SRAM macros: 384/384 bits correct
 
 ## 4. CMOS Standard-Cell Layout
 
@@ -333,9 +294,9 @@ professional experience.
 | APB | Planned |
 | AXI4-Lite | Planned |
 | RISC-V RV32I | Planned |
-| RISC-V SoC | Planned |
-| FPGA / EBAZ4205 | In Progress |
-| ASIC RTL-to-GDS | In Progress |
+| RISC-V RV32I | Practiced (PicoRV32 integration) |
+| RISC-V SoC | Completed / Practiced |
+| ASIC RTL-to-GDS | Completed / Practiced |
 | CMOS Layout | In Progress |
 | 6T SRAM | In Progress |
 
